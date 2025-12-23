@@ -2,7 +2,7 @@
   <div class="content">
     <div class="header">
       <h3 class="title">{{ contentConfig?.header?.title ?? '数据列表' }}</h3>
-      <el-button type="primary" @click="handleNewUserClick">
+      <el-button v-if="isCreate" type="primary" @click="handleNewUserClick">
         {{ contentConfig?.header?.btnTitle ?? '新建数据' }}
       </el-button>
     </div>
@@ -59,7 +59,7 @@
       <el-pagination
         v-model:current-page="currentPage"
         v-model:page-size="pageSize"
-        :page-sizes="[10, 20, 30]"
+        :page-sizes="[5, 10, 15]"
         :total="pageTotalCount"
         layout="total, sizes, prev, pager, next, jumper"
         @size-change="handleSizeChange"
@@ -70,93 +70,89 @@
 </template>
 
 <script lang="ts" setup>
-import { storeToRefs } from 'pinia'
-import useSystemStore from '@/store/main/system/system'
-import { formatUTC } from '@/utils/format'
-import { ref } from 'vue'
-import usePermissions from '@/hooks/usePermissions.ts'
+import { storeToRefs } from 'pinia';
+import useSystemStore from '@/store/main/system/system';
+import { formatUTC } from '@/utils/format';
+import { ref } from 'vue';
+import usePermissions from '@/hooks/usePermissions.ts';
 
 interface IProps {
   contentConfig: {
-    pageName: string
+    pageName: string;
     header?: {
-      title?: string
-      btnTitle?: string
-    }
-    propsList: any[]
-    childrenTree?: any
-  }
+      title?: string;
+      btnTitle?: string;
+    };
+    propsList: any[];
+    childrenTree?: any;
+  };
 }
 
-const props = defineProps<IProps>()
+const props = defineProps<IProps>();
 
 // 定义事件
-const emit = defineEmits(['newClick', 'editClick'])
+const emit = defineEmits(['newClick', 'editClick']);
 
 // 0.获取是否有对应的增删改查的权限
-const isCreate = usePermissions(`${props.contentConfig.pageName}:create`)
-const isDelete = usePermissions(`${props.contentConfig.pageName}:delete`)
-const isUpdate = usePermissions(`${props.contentConfig.pageName}:update`)
-const isQuery = usePermissions(`${props.contentConfig.pageName}:query`)
+const isCreate = usePermissions(`${props.contentConfig.pageName}:create`);
+const isDelete = usePermissions(`${props.contentConfig.pageName}:delete`);
+const isUpdate = usePermissions(`${props.contentConfig.pageName}:update`);
+const isQuery = usePermissions(`${props.contentConfig.pageName}:query`);
 
 // 1.发起action，请求usersList的数据
-const systemStore = useSystemStore()
-const currentPage = ref(1)
-const pageSize = ref(10)
+const systemStore = useSystemStore();
+const currentPage = ref(1);
+const pageSize = ref(5);
 
 systemStore.$onAction(({ name, after }) => {
   after(() => {
-    if (
-      name === 'deletePageByIdAction' ||
-      name === 'editPageDataAction' ||
-      name === 'newPageDataAction'
-    ) {
-      currentPage.value = 1
+    if (name === 'deletePageByIdAction' || name === 'editPageDataAction' || name === 'newPageDataAction') {
+      currentPage.value = 1;
     }
-  })
-})
+  });
+});
 
-fetchPageListData()
+fetchPageListData();
 
 // 2.获取usersList数据,进行展示
-const { pageList, pageTotalCount } = storeToRefs(systemStore)
+const { pageList, pageTotalCount } = storeToRefs(systemStore);
 
 // 3.页码相关的逻辑
 function handleSizeChange() {
-  fetchPageListData()
+  fetchPageListData();
 }
 
 function handleCurrentChange() {
-  fetchPageListData()
+  fetchPageListData();
 }
 
 // 4.定义函数, 用于发送网络请求
 function fetchPageListData(formData: any = {}) {
-  if (!isQuery) return
+  if (!isQuery) return;
   // 1.获取offset/size
-  const size = pageSize.value
-  const offset = (currentPage.value - 1) * size
-  const pageInfo = { size, offset }
+  const size = pageSize.value;
+  const offset = (currentPage.value - 1) * size;
+  const pageInfo = { size, offset };
 
   // 2.发起网络请求
-  const queryInfo = { ...pageInfo, ...formData }
-  systemStore.postPageListAction(props.contentConfig.pageName, queryInfo)
+  const queryInfo = { ...pageInfo, ...formData };
+  systemStore.postPageListAction(props.contentConfig.pageName, queryInfo);
 }
 
 // 5.删除/新建/编辑的操作
 function handleDeleteBtnClick(id: number) {
-  systemStore.deletePageByIdAction(props.contentConfig.pageName, id)
+  systemStore.deletePageByIdAction(props.contentConfig.pageName, id);
 }
 
 function handleNewUserClick() {
-  emit('newClick')
+  emit('newClick');
 }
 
 function handleEditBtnClick(itemData: any) {
-  emit('editClick', itemData)
+  emit('editClick', itemData);
 }
 
-defineExpose({ fetchPageListData })
+defineExpose({ fetchPageListData });
 </script>
 
 <style lang="less" scoped>

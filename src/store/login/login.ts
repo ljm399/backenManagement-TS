@@ -6,6 +6,7 @@ import router from '@/router';
 import { LOGIN_TOKEN } from '@/global/constabts';
 import type { RouteRecordRaw } from 'vue-router';
 import useMainStore from '@/store/main/main.ts';
+import type { IAccount } from '@/types';
 
 interface ILoginState {
   token: string;
@@ -23,7 +24,7 @@ const useLoginStore = defineStore('login', {
     permissions: []
   }),
   actions: {
-    async loginAccountAction(account: any) {
+    async loginAccountAction(account: IAccount) {
       // 1.账号登录, 获取token等信息
       const loginResult = await accountLoginRequest(account);
       const id = loginResult.data.id;
@@ -31,14 +32,14 @@ const useLoginStore = defineStore('login', {
       localCache.setCache(LOGIN_TOKEN, this.token);
 
       // 2.获取登录用户信息
-
       const userInfoResult = await getUserInfoById(id);
-
       const userInfo = userInfoResult.data;
       this.userInfo = userInfo;
+
       //3.根据角色请求用户的权限
       const userMenusResult = await getUserMenusByRoleId(this.userInfo.role.id);
       const userMenus = userMenusResult.data;
+      // console.log(userMenus);
       this.userMenus = userMenus;
 
       // 4.进行本地缓存

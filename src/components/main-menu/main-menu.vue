@@ -6,7 +6,13 @@
       <h2 v-if="!isFold" class="title">MJL管理员</h2>
     </div>
     <div class="menu">
-      <el-menu :collapse="isFold" :default-active="defaultActive" active-text-color="#fff" background-color="#001529" text-color="#b7bdc3">
+      <el-menu
+        :collapse="isFold"
+        :default-active="defaultActive"
+        active-text-color="#fff"
+        background-color="#001529"
+        text-color="#b7bdc3"
+      >
         <!-- 遍历整个菜单 -->
         <template v-for="item in userMenus" :key="item.id">
           <el-sub-menu :index="item.id + ''">
@@ -49,14 +55,12 @@ const userMenus = loginStore.userMenus;
 
 // 2.监听item的点击
 const router = useRouter();
-
 function handleItemClick(item: any) {
   const url = item.url;
   router.push(url);
 }
 
 // 3.ElMenu的默认菜单
-
 const route = useRoute();
 const defaultActive = computed(() => {
   const pathMenu = mapPathToMenu(route.path, userMenus);

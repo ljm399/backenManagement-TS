@@ -4,7 +4,7 @@
   </div>
 </template>
 <script setup lang="ts">
-import LoginPanel from './c-cpns/login-panel.vue'
+import LoginPanel from './c-cpns/login-panel.vue';
 </script>
 
 <style scoped lang="less">

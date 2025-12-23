@@ -13,21 +13,21 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue'
-import HeaderInfo from './c-cpns/header-info.vue'
+import { ref } from 'vue';
+import HeaderInfo from './c-cpns/header-info.vue';
 
 // 0.内部自定义事件
-const emit = defineEmits(['foldChange'])
+const emit = defineEmits(['foldChange']);
 
 // 1.记录状态
-const isFold = ref(false)
+const isFold = ref(false);
 
 function handleMenuIconClick() {
   // 1.内部改变状态
-  isFold.value = !isFold.value
+  isFold.value = !isFold.value;
 
   // 2.将事件和状态传递给父组件
-  emit('foldChange', isFold.value)
+  emit('foldChange', isFold.value);
 }
 </script>
 

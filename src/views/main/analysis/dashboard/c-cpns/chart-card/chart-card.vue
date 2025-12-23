@@ -8,12 +8,12 @@
 
 <script setup lang="ts">
 interface IProps {
-  header?: string
+  header?: string;
 }
 
 withDefaults(defineProps<IProps>(), {
   header: '卡片的头部标题'
-})
+});
 </script>
 
 <style lang="less" scoped>

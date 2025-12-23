@@ -5,14 +5,14 @@
 </template>
 
 <script setup lang="ts">
-import { defineProps, computed } from 'vue'
-import BaseEchart from './base-echart.vue'
-import type { EChartsOption } from 'echarts'
+import { computed } from 'vue';
+import BaseEchart from './base-echart.vue';
+import type { EChartsOption } from 'echarts';
 
 const props = defineProps<{
-  labels: string[]
-  values: string[]
-}>()
+  labels: string[];
+  values: string[];
+}>();
 
 const option = computed<EChartsOption>(() => {
   return {
@@ -56,8 +56,8 @@ const option = computed<EChartsOption>(() => {
         data: props.values
       }
     ]
-  }
-})
+  };
+});
 </script>
 
 <style lang="less" scoped></style>

@@ -6,18 +6,18 @@ const contentConfig = {
   },
   propsList: [
     // 1.selection 2.index
-    { type: 'selection', label: '选择', width: '80px' },
-    { type: 'index', label: '序号', width: '80px' },
+    { type: 'selection', label: '选择', width: '60px' },
+    { type: 'index', label: '序号', width: '60px' },
 
-    { type: 'normal', label: '部门名称', prop: 'name', width: '150px' },
-    { type: 'normal', label: '部门领导', prop: 'leader', width: '150px' },
-    { type: 'normal', label: '上级部门', prop: 'parentId', width: '150px' },
+    { type: 'normal', label: '部门名称', prop: 'name' },
+    { type: 'normal', label: '部门领导', prop: 'leader' },
+    { type: 'normal', label: '上级部门', prop: 'parentId' },
 
     {
       type: 'custom',
       label: '部门领导',
       prop: 'leader',
-      width: '150px',
+      width: '120px',
       slotName: 'leader'
     },
     {
@@ -33,6 +33,6 @@ const contentConfig = {
 
     { type: 'handler', label: '操作', width: '150px' }
   ]
-}
+};
 
-export default contentConfig
+export default contentConfig;

@@ -1,11 +1,6 @@
 <template>
   <div class="modal">
-    <el-dialog
-      v-model="dialogVisible"
-      :title="isNewRef ? '新建用户' : '编辑用户'"
-      center
-      width="30%"
-    >
+    <el-dialog v-model="dialogVisible" :title="isNewRef ? '新建用户' : '编辑用户'" center width="30%">
       <div class="form">
         <el-form :model="formData" label-width="80px" size="large">
           <el-form-item label="用户名" prop="name">
@@ -46,12 +41,12 @@
   </div>
 </template>
 <script lang="ts" setup>
-import { reactive, ref } from 'vue'
-import useMainStore from '@/store/main/main.ts'
-import { storeToRefs } from 'pinia'
-import useSystemStore from '@/store/main/system/system.ts'
+import { reactive, ref } from 'vue';
+import useMainStore from '@/store/main/main.ts';
+import { storeToRefs } from 'pinia';
+import useSystemStore from '@/store/main/system/system.ts';
 // 1.定义内部组件属性
-const dialogVisible = ref(false)
+const dialogVisible = ref(false);
 const formData = reactive<any>({
   name: '',
   realname: '',
@@ -59,48 +54,48 @@ const formData = reactive<any>({
   cellphone: '',
   roleId: '',
   departmentId: ''
-})
-const isNewRef = ref(true)
-const editData = ref()
+});
+const isNewRef = ref(true);
+const editData = ref();
 
 // 2.获取roles/departments数据
-const mainStore = useMainStore()
-const systemStore = useSystemStore()
-const { entireRoles, entireDepartments } = storeToRefs(mainStore)
+const mainStore = useMainStore();
+const systemStore = useSystemStore();
+const { entireRoles, entireDepartments } = storeToRefs(mainStore);
 
 // 2.定义设置dialogVisible的方法
 function setModalVisible(isNew: boolean = true, itemData?: any) {
-  dialogVisible.value = true
-  isNewRef.value = isNew
+  dialogVisible.value = true;
+  isNewRef.value = isNew;
 
   if (!isNew && itemData) {
     for (const key in formData) {
-      formData[key] = itemData[key]
+      formData[key] = itemData[key];
     }
-    editData.value = itemData
+    editData.value = itemData;
   } else {
     //新建
     for (const key in formData) {
-      formData[key] = ''
+      formData[key] = '';
     }
-    editData.value = null
+    editData.value = null;
   }
 }
 
 // 点击确定按钮，调用该方法
 function handleConfirmClick() {
-  dialogVisible.value = false
+  dialogVisible.value = false;
   if (isNewRef.value) {
     //创建用户
-    systemStore.newUserDataAction(formData)
+    systemStore.newUserDataAction(formData);
   } else {
     //编辑
-    systemStore.editUserDataAction(editData.value.id, formData)
+    systemStore.editUserDataAction(editData.value.id, formData);
   }
 }
 
 // 3.将方法暴露给父组件调用
-defineExpose({ setModalVisible })
+defineExpose({ setModalVisible });
 </script>
 
 <style lang="less" scoped>

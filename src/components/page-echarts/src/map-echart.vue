@@ -5,16 +5,15 @@
 </template>
 
 <script setup lang="ts">
-import { defineProps, computed } from 'vue'
-
-import BaseEchart from './base-echart.vue'
-import { convertData } from '../utils/convert-data'
-import type { IEchartValueType } from '../types'
-import type { EChartsOption } from 'echarts'
+import { computed } from 'vue';
+import BaseEchart from './base-echart.vue';
+import { convertData } from '../utils/convert-data';
+import type { IEchartValueType } from '../types';
+import type { EChartsOption } from 'echarts';
 
 const props = defineProps<{
-  mapData: IEchartValueType[]
-}>()
+  mapData: IEchartValueType[];
+}>();
 
 const option = computed<EChartsOption>(() => {
   return {
@@ -29,7 +28,7 @@ const option = computed<EChartsOption>(() => {
     tooltip: {
       trigger: 'item',
       formatter: function (params: any) {
-        return params.name + ' : ' + params.value[2]
+        return params.name + ' : ' + params.value[2];
       }
     },
     visualMap: {
@@ -88,8 +87,8 @@ const option = computed<EChartsOption>(() => {
         }
       }
     ]
-  }
-})
+  };
+});
 </script>
 
 <style scoped></style>

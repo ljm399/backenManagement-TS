@@ -16,15 +16,15 @@
   </div>
 </template>
 <script setup lang="ts">
-import { ref } from 'vue'
-import MainMenu from '@/components/main-menu/main-menu.vue'
-import MainHeader from '@/components/main-header/main-header.vue'
-import MainMain from '@/components/main-main/main-main.vue'
+import { ref } from 'vue';
+import MainMenu from '@/components/main-menu/main-menu.vue';
+import MainHeader from '@/components/main-header/main-header.vue';
+import MainMain from '@/components/main-main/main-main.vue';
 
 //处理main-header中折叠的变化
-const isFold = ref(false)
+const isFold = ref(false);
 function handleCurrentChange(flag: boolean) {
-  isFold.value = flag
+  isFold.value = flag;
 }
 </script>
 

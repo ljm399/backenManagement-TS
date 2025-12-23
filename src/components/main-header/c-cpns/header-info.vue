@@ -51,7 +51,6 @@
 import { useRouter } from 'vue-router';
 import { LOGIN_TOKEN } from '@/global/constabts.ts';
 import { localCache } from '@/utils/cache';
-import useLoginstore from '@/store/login/login';
 import avatarUrl from '@/assets/img/avatarmjl.jpg';
 
 const router = useRouter();
@@ -60,8 +59,6 @@ function handleExitClick() {
   localCache.removeCache(LOGIN_TOKEN);
   router.push('/login');
 }
-
-const loginStore = useLoginstore();
 </script>
 
 <style lang="less" scoped>

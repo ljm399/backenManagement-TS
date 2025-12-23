@@ -22,6 +22,6 @@ const modalConfig = {
       slotName: 'menulist'
     }
   ]
-}
+};
 
-export default modalConfig
+export default modalConfig;

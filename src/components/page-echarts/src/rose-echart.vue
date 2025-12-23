@@ -5,16 +5,16 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-import BaseEchart from './base-echart.vue'
-import type { EChartsOption } from 'echarts'
-import type { IEchartValueType } from '../types'
+import { computed } from 'vue';
+import BaseEchart from './base-echart.vue';
+import type { EChartsOption } from 'echarts';
+import type { IEchartValueType } from '../types';
 
 interface IProps {
-  roseData: IEchartValueType[]
+  roseData: IEchartValueType[];
 }
 
-const props = defineProps<IProps>()
+const props = defineProps<IProps>();
 
 const option = computed<EChartsOption>(() => {
   return {
@@ -49,8 +49,8 @@ const option = computed<EChartsOption>(() => {
         }
       }
     ]
-  }
-})
+  };
+});
 </script>
 
 <style lang="less" scoped>

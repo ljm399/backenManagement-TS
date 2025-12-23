@@ -2,7 +2,7 @@
   <div class="content">
     <div class="header">
       <h3 class="title">用户列表</h3>
-      <el-button v-if="isCreate" type="primary" @click="handleNewUserClick">新建用户</el-button>
+      <el-button v-if="isCreate" type="primary" @click="handleNewUserBtnClick">新建用户</el-button>
     </div>
     <div class="table">
       <el-table :data="usersList" border style="width: 100%">
@@ -60,7 +60,7 @@
       <el-pagination
         v-model:current-page="currentPage"
         v-model:page-size="pageSize"
-        :page-sizes="[10, 20, 30]"
+        :page-sizes="[5, 20, 30]"
         :total="usersTotalCount"
         layout="total, sizes, prev, pager, next, jumper"
         @size-change="handleSizeChange"
@@ -70,75 +70,75 @@
   </div>
 </template>
 <script lang="ts" setup>
-import { storeToRefs } from 'pinia'
-import { ref } from 'vue'
-import { formatUTC } from '@/utils/format.ts'
-import useSystemStore from '@/store/main/system/system.ts' // 1.发起action,请求usersList的数据
-import usePermissions from '@/hooks/usePermissions'
+import { storeToRefs } from 'pinia';
+import { ref } from 'vue';
+import { formatUTC } from '@/utils/format.ts';
+import useSystemStore from '@/store/main/system/system.ts'; // 1.发起action,请求usersList的数据
+import usePermissions from '@/hooks/usePermissions';
 
 //定义事件
-const emit = defineEmits(['newClick', 'editClick'])
+const emit = defineEmits(['newClick', 'editClick']);
 
 // 用户的权限判断
-const isCreate = usePermissions('users:create')
-const isDelete = usePermissions('users:delete')
-const isUpdate = usePermissions('users:delete')
-const isQuery = usePermissions('users:query')
+const isCreate = usePermissions('users:create');
+const isDelete = usePermissions('users:delete');
+const isUpdate = usePermissions('users:delete');
+const isQuery = usePermissions('users:query');
 
 // 1.发起action,请求usersList的数据
-const systemStore = useSystemStore()
-const currentPage = ref(1)
-const pageSize = ref(10)
-fetchUserListData()
+const systemStore = useSystemStore();
+const currentPage = ref(1);
+const pageSize = ref(20);
+fetchUserListData();
 
 // 2.获取usersList的数据
-const { usersList, usersTotalCount } = storeToRefs(systemStore)
+const { usersList, usersTotalCount } = storeToRefs(systemStore);
 
 // 3.页码相关的逻辑
 function handleSizeChange() {
-  fetchUserListData()
+  fetchUserListData();
 }
 
 function handleCurrentChange() {
-  fetchUserListData()
+  fetchUserListData();
 }
 
 // 4.网络请求
 function fetchUserListData(formData: any = {}) {
-  if (!isQuery) return
+  if (!isQuery) return;
   // 1.获取offset/size
-  const size = pageSize.value
-  const offset = (currentPage.value - 1) * size
+  const size = pageSize.value;
+  const offset = (currentPage.value - 1) * size;
   const pageInfo = {
     offset,
     size
-  }
+  };
 
-  const queryInfo = { ...pageInfo, ...formData }
-  console.log(queryInfo, 'queryInfo')
+  const queryInfo = { ...pageInfo, ...formData };
+  // console.log(queryInfo, 'queryInfo');
 
   // 发起请求
-  systemStore.postUsersListAction(queryInfo)
+  systemStore.postUsersListAction(queryInfo);
 }
 
-// 5.编辑和删除操作
+// 5.删除
 function handleDeleteBtnClick(id: number) {
-  console.log('点击了删除按钮')
-  systemStore.deleteUserByIdAction(id)
+  // console.log('点击了删除按钮');
+  systemStore.deleteUserByIdAction(id);
 }
 
 // 6.新建用户的操作
 function handleNewUserBtnClick() {
-  console.log('点击了新建用户按钮')
-  emit('newClick')
+  // console.log('点击了新建用户按钮');
+  emit('newClick');
 }
 
 function handleEditBtnClick(itemData: any) {
   // console.log('点击了编辑按钮', itemData)
-  emit('editClick', itemData)
+  emit('editClick', itemData);
 }
 
-defineExpose({ fetchUserListData })
+defineExpose({ fetchUserListData });
 </script>
 <style lang="less" scoped>
 .content {

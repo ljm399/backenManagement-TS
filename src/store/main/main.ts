@@ -1,32 +1,32 @@
-import { defineStore } from 'pinia'
-import { getEntireDepartments, getEntireMenus, getEntireRoles } from '@/service/main/main.ts'
-import login from '@/store/login/login.ts'
+import { defineStore } from 'pinia';
+import { getEntireDepartments, getEntireMenus, getEntireRoles } from '@/service/main/main.ts';
+import login from '@/store/login/login.ts';
 
 interface IMainState {
-  entireRoles: any[]
-  entireDepartments: any[]
-  entireMenus: any[]
+  entireRoles: any[];
+  entireDepartments: any[];
+  entireMenus: any[];
 }
 
 const useMainStore = defineStore('main', {
-  state: (): interface => ({
+  state: (): IMainState => ({
     entireRoles: [],
     entireDepartments: [],
     entireMenus: []
   }),
   actions: {
     async fetchEntireDataAction() {
-      const rolesResult = await getEntireRoles()
-      const departmentsResult = await getEntireDepartments()
-      const menuResult = await getEntireMenus()
-      console.log(departmentsResult, 2222)
+      const rolesResult = await getEntireRoles();
+      const departmentsResult = await getEntireDepartments();
+      const menuResult = await getEntireMenus();
+      console.log(departmentsResult, 2222);
 
       // 保存数据
-      this.entireRoles = rolesResult.data.list
-      this.entireDepartments = departmentsResult.data.list
-      this.entireMenus = menuResult.data.list
+      this.entireRoles = rolesResult.data.list;
+      this.entireDepartments = departmentsResult.data.list;
+      this.entireMenus = menuResult.data.list;
     }
   }
-})
+});
 
-export default useMainStore
+export default useMainStore;

@@ -1,4 +1,4 @@
-import type { IModalConfig } from '@/components/page-modal/type.ts'
+import type { IModalConfig } from '@/components/page-modal/type.ts';
 
 const modalConfig: IModalConfig = {
   pageName: 'department',
@@ -27,6 +27,6 @@ const modalConfig: IModalConfig = {
       options: []
     }
   ]
-}
+};
 
-export default modalConfig
+export default modalConfig;

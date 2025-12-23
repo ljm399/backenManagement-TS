@@ -1,20 +1,20 @@
 export interface IModalConfig {
-  pageName: string
+  pageName: string;
   header: {
-    newTitle: string
-    editTitle: string
-  }
-  formItems: any[]
+    newTitle: string;
+    editTitle: string;
+  };
+  formItems: any[];
 }
 
 export interface IModalProps {
   modalConfig: {
-    pageName: string
+    pageName: string;
     header: {
-      newTitle: string
-      editTitle: string
-    }
-    formItems: any[]
-  }
-  otherInfo?: any
+      newTitle: string;
+      editTitle: string;
+    };
+    formItems: any[];
+  };
+  otherInfo?: any;
 }

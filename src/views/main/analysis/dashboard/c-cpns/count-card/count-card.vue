@@ -21,16 +21,16 @@
 </template>
 
 <script lang="ts" setup>
-import { CountUp } from 'countup.js'
-import { ref, onMounted } from 'vue'
+import { CountUp } from 'countup.js';
+import { ref, onMounted } from 'vue';
 
 interface IProps {
-  amount?: string
-  title?: string
-  tips?: string
-  number1?: number
-  number2?: number
-  subtitle?: string
+  amount?: string;
+  title?: string;
+  tips?: string;
+  number1?: number;
+  number2?: number;
+  subtitle?: string;
 }
 
 const props = withDefaults(defineProps<IProps>(), {
@@ -39,22 +39,22 @@ const props = withDefaults(defineProps<IProps>(), {
   number1: 509989,
   number2: 509989,
   subtitle: '商品总销量'
-})
+});
 
 // 创建CountUp的实例对象
-const count1Ref = ref<HTMLElement>()
-const count2Ref = ref<HTMLElement>()
+const count1Ref = ref<HTMLElement>();
+const count2Ref = ref<HTMLElement>();
 // 参数一: 执行动画的元素
 // 参数二: 数字增加 10000
 const countOption = {
   prefix: props.amount === 'saleroom' ? '¥' : ''
-}
+};
 onMounted(() => {
-  const countup1 = new CountUp(count1Ref.value!, props.number1, countOption)
-  const countup2 = new CountUp(count2Ref.value!, props.number2, countOption)
-  countup1.start()
-  countup2.start()
-})
+  const countup1 = new CountUp(count1Ref.value!, props.number1, countOption);
+  const countup2 = new CountUp(count2Ref.value!, props.number2, countOption);
+  countup1.start();
+  countup2.start();
+});
 </script>
 
 <style lang="less" scoped>

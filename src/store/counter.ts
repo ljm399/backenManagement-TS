@@ -1,4 +1,4 @@
-import { defineStore } from 'pinia'
+import { defineStore } from 'pinia';
 
 const useStore = defineStore('counter', {
   state: () => ({
@@ -6,14 +6,14 @@ const useStore = defineStore('counter', {
   }),
   getters: {
     doubleCounter(state) {
-      return state.counter * 2
+      return state.counter * 2;
     }
   },
   actions: {
     changeCounterAction(newCounter: number) {
-      this.counter = newCounter
+      this.counter = newCounter;
     }
   }
-})
+});
 
-export default useStore
+export default useStore;

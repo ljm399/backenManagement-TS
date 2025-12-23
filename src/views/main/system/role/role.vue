@@ -1,10 +1,6 @@
 <template>
   <div class="role">
-    <page-search
-      :search-config="searchConfig"
-      @query-click="handleQueryClick"
-      @reset-click="handleResetClick"
-    />
+    <page-search :search-config="searchConfig" @query-click="handleQueryClick" @reset-click="handleResetClick" />
     <page-content
       ref="contentRef"
       :content-config="contentConfig"
@@ -26,49 +22,49 @@
   </div>
 </template>
 <script lang="ts" setup>
-import { storeToRefs } from 'pinia'
-import { ref, nextTick } from 'vue'
-import type { ElTree } from 'element-plus'
-import PageSearch from '@/components/page-search/page-search.vue'
-import searchConfig from './config/search.config'
+import { storeToRefs } from 'pinia';
+import { ref, nextTick } from 'vue';
+import type { ElTree } from 'element-plus';
+import PageSearch from '@/components/page-search/page-search.vue';
+import searchConfig from './config/search.config';
 
-import PageContent from '@/components/page-content/page-content.vue'
-import contentConfig from './config/content.config'
+import PageContent from '@/components/page-content/page-content.vue';
+import contentConfig from './config/content.config';
 
-import PageModal from '@/components/page-modal/page-modal.vue'
-import modalConfig from './config/modal.config'
-import usePageContent from '@/hooks/usePageContent.ts'
-import usePageModal from '@/hooks/usePageModal.ts'
-import useMainStore from '@/store/main/main.ts'
-import { mapMenuListToIds } from '@/utils/map-menus'
+import PageModal from '@/components/page-modal/page-modal.vue';
+import modalConfig from './config/modal.config';
+import usePageContent from '@/hooks/usePageContent.ts';
+import usePageModal from '@/hooks/usePageModal.ts';
+import useMainStore from '@/store/main/main.ts';
+import { mapMenuListToIds } from '@/utils/map-menus';
 
 // 逻辑关系
-const { contentRef, handleQueryClick, handleResetClick } = usePageContent()
-const { modalRef, handleNewClick, handleEditClick } = usePageModal(newCallback, editCallback)
+const { contentRef, handleQueryClick, handleResetClick } = usePageContent();
+const { modalRef, handleNewClick, handleEditClick } = usePageModal(newCallback, editCallback);
 // 获取完整的菜单
-const mainStore = useMainStore()
-const { entireMenus } = storeToRefs(mainStore)
-const otherInfo = ref({})
+const mainStore = useMainStore();
+const { entireMenus } = storeToRefs(mainStore);
+const otherInfo = ref({});
 
 function handleElTreeCheck(data1: any, data2: any) {
-  const menuList = [...data2.checkedKeys, ...data2.halfCheckedKeys]
-  console.log(data2.checkedKeys)
-  otherInfo.value = { menuList }
+  const menuList = [...data2.checkedKeys, ...data2.halfCheckedKeys];
+  console.log(data2.checkedKeys);
+  otherInfo.value = { menuList };
 }
 
-const treeRef = ref<InstanceType<typeof ElTree>>()
+const treeRef = ref<InstanceType<typeof ElTree>>();
 
 function newCallback() {
   nextTick(() => {
-    treeRef.value?.setCheckedKeys([])
-  })
+    treeRef.value?.setCheckedKeys([]);
+  });
 }
 
 function editCallback(itemData: any) {
   nextTick(() => {
-    const menuIds = mapMenuListToIds(itemData.menuList)
-    treeRef.value?.setCheckedKeys(menuIds)
-  })
+    const menuIds = mapMenuListToIds(itemData.menuList);
+    treeRef.value?.setCheckedKeys(menuIds);
+  });
 }
 </script>
 

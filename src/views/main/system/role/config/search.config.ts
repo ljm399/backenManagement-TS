@@ -20,6 +20,6 @@ const searchConfig = {
       label: '创建时间'
     }
   ]
-}
+};
 
-export default searchConfig
+export default searchConfig;

@@ -5,16 +5,16 @@
 </template>
 
 <script setup lang="ts">
-import BaseEchart from './base-echart.vue'
-import type { EChartsOption } from 'echarts'
-import { computed } from 'vue'
-import type { IEchartValueType } from '../types'
+import BaseEchart from './base-echart.vue';
+import type { EChartsOption } from 'echarts';
+import { computed } from 'vue';
+import type { IEchartValueType } from '../types';
 
 interface IProps {
-  pieData: IEchartValueType[]
+  pieData: IEchartValueType[];
 }
 
-const props = defineProps<IProps>()
+const props = defineProps<IProps>();
 const option = computed<EChartsOption>(() => {
   return {
     // 手指放上去的时候显示的文本
@@ -42,8 +42,8 @@ const option = computed<EChartsOption>(() => {
         }
       }
     ]
-  }
-})
+  };
+});
 </script>
 
 <style lang="less" scoped>

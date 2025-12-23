@@ -1,12 +1,12 @@
-import { createApp } from 'vue'
-import 'normalize.css'
-import './assets/css/index.less'
-import App from './App.vue'
-import router from '@/router/index.ts'
-import store from './store'
+import { createApp } from 'vue';
+import 'normalize.css';
+import './assets/css/index.less';
+import App from './App.vue';
+import router from '@/router/index.ts';
+import registerStore from './store';
 
-import icons from './global/register-icons'
-import useLoginStore from '@/store/login/login.ts'
+import icons from './global/register-icons';
+import useLoginStore from '@/store/login/login.ts';
 
 // import 'element-plus/dist/index.css'
 
@@ -19,8 +19,12 @@ import useLoginStore from '@/store/login/login.ts'
 // for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
 //   app.component(key, component)
 // }
-const app = createApp(App)
-app.use(icons)
-app.use(store)
-app.use(router)
-app.mount('#app')
+
+
+
+
+const app = createApp(App);
+app.use(icons);
+app.use(registerStore);
+app.use(router);
+app.mount('#app');

@@ -34,32 +34,30 @@
       <el-checkbox v-model="isRemPwd" label="记住密码" size="large" />
       <el-link type="primary">忘记密码</el-link>
     </div>
-    <el-button class="login-btn" type="primary" size="large" @click="handleLoginBtnClick">
-      立即登录
-    </el-button>
+    <el-button class="login-btn" type="primary" size="large" @click="handleLoginBtnClick"> 立即登录 </el-button>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
-import PaneAccount from './pane-account.vue'
-import PanePhone from './pane-phone.vue'
+import { ref, watch } from 'vue';
+import PaneAccount from './pane-account.vue';
+import PanePhone from './pane-phone.vue';
 import { localCache } from '@/utils/cache';
 
-const activeName = ref('account')
-const isRemPwd = ref<boolean>(localCache.getCache('isRemPwd') ?? false)
-const accountRef = ref<InstanceType<typeof PaneAccount>>()
+const activeName = ref('account');
+const isRemPwd = ref<boolean>(localCache.getCache('isRemPwd') ?? false);
+const accountRef = ref<InstanceType<typeof PaneAccount>>();
 watch(isRemPwd, (newValue) => {
-  localCache.setCache('isRemPwd', newValue)
-})
+  localCache.setCache('isRemPwd', newValue);
+});
 
 function handleLoginBtnClick() {
   if (activeName.value === 'account') {
     // 1.获取子组件的实例
-    accountRef.value?.loginAction(isRemPwd.value)
+    accountRef.value?.loginAction(isRemPwd.value);
     //2.调用方法
   } else {
-    console.log('用户在进行手机登录')
+    console.log('用户在进行手机登录');
   }
 }
 </script>

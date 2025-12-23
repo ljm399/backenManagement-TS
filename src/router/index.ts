@@ -11,6 +11,10 @@ const router = createRouter({
       path: '/',
       redirect: '/main'
     },
+    {
+      path: '/text',
+      component: () => import('../text.vue')
+    },
 
     {
       path: '/login',
@@ -18,33 +22,34 @@ const router = createRouter({
     },
     {
       path: '/main',
-      component: () => import('../views/main/main.vue'),
-      children: [
-        {
-          path: '/main/analysis/overview',
-          component: () => import('../views/main/analysis/overview/overview.vue')
-        },
-        {
-          path: '/main/analysis/dashboard',
-          component: () => import('../views/main/analysis/dashboard/dashboard.vue')
-        },
-        {
-          path: '/main/system/user',
-          component: () => import('../views/main/system/user/user.vue')
-        },
-        {
-          path: '/main/system/department',
-          component: () => import('@/views/main/system/department/department.vue')
-        },
-        {
-          path: '/main/system/menu',
-          component: () => import('@/views/main/system/menu/menu.vue')
-        },
-        {
-          path: '/main/system/role',
-          component: () => import('../views/main/system/role/role.vue')
-        }
-      ]
+      name: 'main',
+      component: () => import('../views/main/main.vue')
+      // children: [
+      //   {
+      //     path: '/main/analysis/overview',
+      //     component: () => import('../views/main/analysis/overview/overview.vue')
+      //   },
+      //   {
+      //     path: '/main/analysis/dashboard',
+      //     component: () => import('../views/main/analysis/dashboard/dashboard.vue')
+      //   },
+      //   {
+      //     path: '/main/system/user',
+      //     component: () => import('../views/main/system/user/user.vue')
+      //   },
+      //   {
+      //     path: '/main/system/department',
+      //     component: () => import('@/views/main/system/department/department.vue')
+      //   },
+      //   {
+      //     path: '/main/system/menu',
+      //     component: () => import('@/views/main/system/menu/menu.vue')
+      //   },
+      //   {
+      //     path: '/main/system/role',
+      //     component: () => import('../views/main/system/role/role.vue')
+      //   }
+      // ]
     },
     {
       path: '/:pathMatch(.*)*',

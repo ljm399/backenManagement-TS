@@ -1,13 +1,9 @@
 <template>
   <div v-if="isQuery" class="search">
+    <!-- <div class="search"> -->
     <!--    1-->
-    <el-form
-      ref="formRef"
-      :label-width="searchConfig.labelWidth ?? '80px'"
-      :model="searchForm"
-      size="large"
-    >
-      <el-row :gutter="20">
+    <el-form ref="formRef" :label-width="searchConfig.labelWidth ?? '80px'" :model="searchForm" size="large">
+      <el-row :gutter="50">
         <template v-for="item in searchConfig.formItems" :key="item.prop">
           <el-col :span="8">
             <el-form-item :label="item.label" :prop="item.prop">
@@ -25,11 +21,7 @@
                 />
               </template>
               <template v-if="item.type === 'select'">
-                <el-select
-                  v-model="searchForm[item.prop]"
-                  :placeholder="item.placeholder"
-                  style="width: 100%"
-                >
+                <el-select v-model="searchForm[item.prop]" :placeholder="item.placeholder" style="width: 100%">
                   <template v-for="option in item.options" :key="option.value">
                     <el-option :label="option.label" :value="option.value" />
                   </template>
@@ -43,49 +35,48 @@
     <!--    2-->
     <div class="btns">
       <el-button icon="Refresh" size="large" @click="handleResetClick">重置</el-button>
-      <el-button icon="Search" size="large" type="primary" @click="handleQueryClick"
-        >查询
-      </el-button>
+      <el-button icon="Search" size="large" type="primary" @click="handleQueryClick">查询 </el-button>
     </div>
   </div>
 </template>
 <script lang="ts" setup>
-import { reactive, ref } from 'vue'
-import { ElForm } from 'element-plus'
-import usePermissions from '@/hooks/usePermissions.ts'
+import { reactive, ref } from 'vue';
+import { ElForm } from 'element-plus';
+import usePermissions from '@/hooks/usePermissions.ts';
 
 // 定义事件
 interface IProps {
   searchConfig: {
-    labelWidth?: string
-    formItems: any[]
-  }
+    pageName: string;
+    labelWidth?: string;
+    formItems: any[];
+  };
 }
 
-const emit = defineEmits(['queryClick', 'resetClick'])
+const emit = defineEmits(['queryClick', 'resetClick']);
 
-const props = defineProps<IProps>()
+const props = defineProps<IProps>();
 
 // 获取权限
-const isQuery = usePermissions(`${props.searchConfig.pageName}:query`)
+const isQuery = usePermissions(`${props.searchConfig.pageName}:query`);
 
 //定义数据
-const initialForm: any = {}
+const initialForm: any = {};
 for (const item of props.searchConfig.formItems) {
-  initialForm[item.prop] = item.initialValue ?? ''
+  initialForm[item.prop] = item.initialValue ?? '';
 }
-const searchForm = reactive(initialForm)
+const searchForm = reactive(initialForm);
 // 重置操作
-const formRef = ref<InstanceType<typeof ElForm>>()
+const formRef = ref<InstanceType<typeof ElForm>>();
 
 function handleResetClick() {
-  formRef.value?.resetFields()
-  emit('resetClick', searchForm)
+  formRef.value?.resetFields();
+  emit('resetClick', searchForm);
 }
 
 function handleQueryClick() {
-  console.log(searchForm, 'searchForm')
-  emit('queryClick', searchForm)
+  console.log(searchForm, 'searchForm');
+  emit('queryClick', searchForm);
 }
 </script>
 <style lang="less" scoped>

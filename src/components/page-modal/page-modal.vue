@@ -23,11 +23,7 @@
                 />
               </template>
               <template v-if="item.type === 'select'">
-                <el-select
-                  v-model="formData[item.prop]"
-                  :placeholder="item.placeholder"
-                  style="width: 100%"
-                >
+                <el-select v-model="formData[item.prop]" :placeholder="item.placeholder" style="width: 100%">
                   <template v-for="option in item.options" :key="option.value">
                     <el-option :label="option.label" :value="option.value" />
                   </template>
@@ -51,71 +47,71 @@
 </template>
 
 <script lang="ts" setup>
-import { reactive, ref } from 'vue'
-import useMainStore from '@/store/main/main'
-import { storeToRefs } from 'pinia'
-import useSystemStore from '@/store/main/system/system'
-import type { IModalProps } from './type'
+import { reactive, ref } from 'vue';
+import useMainStore from '@/store/main/main';
+import { storeToRefs } from 'pinia';
+import useSystemStore from '@/store/main/system/system';
+import type { IModalProps } from './type';
 
 // 0.定义props
-const props = defineProps<IModalProps>()
+const props = defineProps<IModalProps>();
 
 // 1.定义内部的属性
-const dialogVisible = ref(false)
+const dialogVisible = ref(false);
 
-const initialData: any = {}
+const initialData: any = {};
 for (const item of props.modalConfig.formItems) {
-  initialData[item.prop] = item.initialValue ?? ''
+  initialData[item.prop] = item.initialValue ?? '';
 }
-const formData = reactive<any>(initialData)
-const isNewRef = ref(true)
-const editData = ref()
+const formData = reactive<any>(initialData);
+const isNewRef = ref(true);
+const editData = ref();
 
 // 2.获取roles/departments数据
-const mainStore = useMainStore()
-const systemStore = useSystemStore()
-const { entireDepartments } = storeToRefs(mainStore)
+const mainStore = useMainStore();
+const systemStore = useSystemStore();
+const { entireDepartments } = storeToRefs(mainStore);
 
 // 2.定义设置dialogVisible方法
 function setModalVisible(isNew: boolean = true, itemData?: any) {
-  dialogVisible.value = true
-  isNewRef.value = isNew
+  dialogVisible.value = true;
+  isNewRef.value = isNew;
   if (!isNew && itemData) {
     // 编辑数据
     for (const key in formData) {
-      formData[key] = itemData[key]
+      formData[key] = itemData[key];
     }
-    editData.value = itemData
+    editData.value = itemData;
   } else {
     // 新建数据
     for (const key in formData) {
-      const item = props.modalConfig.formItems.find((item) => item.prop === key)
-      formData[key] = item ? item.initialValue : ''
+      const item = props.modalConfig.formItems.find((item) => item.prop === key);
+      formData[key] = item ? item.initialValue : '';
     }
-    editData.value = null
+    editData.value = null;
   }
 }
 
 // 3.点击了确定的逻辑
 function handleConfirmClick() {
-  dialogVisible.value = false
+  dialogVisible.value = false;
 
-  let infoData = formData
+  let infoData = formData;
   if (props.otherInfo) {
-    infoData = { ...infoData, ...props.otherInfo }
+    infoData = { ...infoData, ...props.otherInfo };
   }
 
   if (!isNewRef.value && editData.value) {
     // 编辑用户的数据
-    systemStore.editPageDataAction(props.modalConfig.pageName, editData.value.id, infoData)
+    systemStore.editPageDataAction(props.modalConfig.pageName, editData.value.id, infoData);
   } else {
     // 创建新的部门
-    systemStore.newPageDataAction(props.modalConfig.pageName, infoData)
+    systemStore.newPageDataAction(props.modalConfig.pageName, infoData);
   }
 }
 
 // 暴露的属性和方法
-defineExpose({ setModalVisible })
+defineExpose({ setModalVisible });
 </script>
 
 <style lang="less" scoped>
