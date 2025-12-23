@@ -30,17 +30,15 @@
     <!--    2-->
     <div class="btns">
       <el-button icon="Refresh" size="large" @click="handleResetClick">重置</el-button>
-      <el-button icon="Search" size="large" type="primary" @click="handleQueryClick"
-        >查询
-      </el-button>
+      <el-button icon="Search" size="large" type="primary" @click="handleQueryClick">查询 </el-button>
     </div>
   </div>
 </template>
 <script lang="ts" setup>
-import { reactive, ref } from 'vue'
-import { ElForm } from 'element-plus'
+import { reactive, ref } from 'vue';
+import { ElForm } from 'element-plus';
 
-const emit = defineEmits(['queryClick', 'resetClick'])
+const emit = defineEmits(['queryClick', 'resetClick']);
 
 //定义数据
 const searchForm = reactive({
@@ -49,18 +47,18 @@ const searchForm = reactive({
   cellphone: '',
   enable: '',
   createAt: ''
-})
+});
 // 重置操作
-const formRef = ref<InstanceType<typeof ElForm>>()
+const formRef = ref<InstanceType<typeof ElForm>>();
 
 function handleResetClick() {
-  formRef.value?.resetFields()
-  emit('resetClick', searchForm)
+  formRef.value?.resetFields();
+  emit('resetClick', searchForm);
 }
 
 function handleQueryClick() {
-  console.log(searchForm, 'searchForm')
-  emit('queryClick', searchForm)
+  console.log(searchForm, 'searchForm');
+  emit('queryClick', searchForm);
 }
 </script>
 <style lang="less" scoped>

@@ -6,7 +6,7 @@
       </el-aside>
       <el-container>
         <el-header height="50px">
-          <MainHeader @foldChange="handleCurrentChange"></MainHeader>
+          <MainHeader @fold-change="handleCurrentChange"></MainHeader>
         </el-header>
         <el-main>
           <router-view></router-view>

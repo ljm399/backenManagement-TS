@@ -1,6 +1,6 @@
 <template>
   <div class="base-echart">
-    <div class="echart" ref="echartRef"></div>
+    <div ref="echartRef" class="echart"></div>
   </div>
 </template>
 

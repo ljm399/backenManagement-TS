@@ -19,10 +19,7 @@ import useLoginStore from '@/store/login/login.ts';
 // for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
 //   app.component(key, component)
 // }
-
-
-
-
+console.log('1111');
 const app = createApp(App);
 app.use(icons);
 app.use(registerStore);

@@ -1,6 +1,6 @@
 <template>
   <div class="pane-account">
-    <el-form :rules="accountRules" :model="account" label-width="60px" size="large" status-icon ref="formRef">
+    <el-form ref="formRef" :rules="accountRules" :model="account" label-width="60px" size="large" status-icon>
       <el-form-item label="帐号" prop="name">
         <el-input v-model="account.name" />
       </el-form-item>

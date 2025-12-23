@@ -4,7 +4,7 @@
     <h1 class="title">弘源后台管理系统</h1>
     <!-- 中间的tabs切换 -->
     <div class="tabs">
-      <el-tabs type="border-card" stretch v-model="activeName">
+      <el-tabs v-model="activeName" type="border-card" stretch>
         <!-- 1.账号登录的Pane -->
         <el-tab-pane name="account">
           <template #label>

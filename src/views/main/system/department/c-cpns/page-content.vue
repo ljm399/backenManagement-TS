@@ -24,22 +24,10 @@
         </el-table-column>
         <el-table-column align="center" label="操作" width="150px">
           <template #default="scope">
-            <el-button
-              icon="Edit"
-              size="small"
-              text
-              type="primary"
-              @click="handleEditBtnClick(scope.row)"
-            >
+            <el-button icon="Edit" size="small" text type="primary" @click="handleEditBtnClick(scope.row)">
               编辑
             </el-button>
-            <el-button
-              icon="Delete"
-              size="small"
-              text
-              type="danger"
-              @click="handleDeleteBtnClick(scope.row.id)"
-            >
+            <el-button icon="Delete" size="small" text type="danger" @click="handleDeleteBtnClick(scope.row.id)">
               删除
             </el-button>
           </template>
@@ -61,58 +49,58 @@
 </template>
 
 <script lang="ts" setup>
-import { storeToRefs } from 'pinia'
-import useSystemStore from '@/store/main/system/system'
-import { formatUTC } from '@/utils/format'
-import { ref } from 'vue'
+import { storeToRefs } from 'pinia';
+import useSystemStore from '@/store/main/system/system';
+import { formatUTC } from '@/utils/format';
+import { ref } from 'vue';
 
 // 定义事件
-const emit = defineEmits(['newClick', 'editClick'])
+const emit = defineEmits(['newClick', 'editClick']);
 
 // 1.发起action，请求usersList的数据
-const systemStore = useSystemStore()
-const currentPage = ref(1)
-const pageSize = ref(10)
-fetchPageListData()
+const systemStore = useSystemStore();
+const currentPage = ref(1);
+const pageSize = ref(10);
+fetchPageListData();
 
 // 2.获取usersList数据,进行展示
-const { pageList, pageTotalCount } = storeToRefs(systemStore)
+const { pageList, pageTotalCount } = storeToRefs(systemStore);
 
 // 3.页码相关的逻辑
 function handleSizeChange() {
-  fetchPageListData()
+  fetchPageListData();
 }
 
 function handleCurrentChange() {
-  fetchPageListData()
+  fetchPageListData();
 }
 
 // 4.定义函数, 用于发送网络请求
 function fetchPageListData(formData: any = {}) {
   // 1.获取offset/size
-  const size = pageSize.value
-  const offset = (currentPage.value - 1) * size
-  const pageInfo = { size, offset }
+  const size = pageSize.value;
+  const offset = (currentPage.value - 1) * size;
+  const pageInfo = { size, offset };
 
   // 2.发起网络请求
-  const queryInfo = { ...pageInfo, ...formData }
-  systemStore.postPageListAction('department', queryInfo)
+  const queryInfo = { ...pageInfo, ...formData };
+  systemStore.postPageListAction('department', queryInfo);
 }
 
 // 5.删除/新建/编辑的操作
 function handleDeleteBtnClick(id: number) {
-  systemStore.deletePageByIdAction('department', id)
+  systemStore.deletePageByIdAction('department', id);
 }
 
 function handleNewUserClick() {
-  emit('newClick')
+  emit('newClick');
 }
 
 function handleEditBtnClick(itemData: any) {
-  emit('editClick', itemData)
+  emit('editClick', itemData);
 }
 
-defineExpose({ fetchPageListData })
+defineExpose({ fetchPageListData });
 </script>
 
 <style lang="less" scoped>

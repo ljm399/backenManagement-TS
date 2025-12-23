@@ -45,7 +45,7 @@
           <template v-else-if="item.type === 'custom'">
             <el-table-column align="center" v-bind="item">
               <template #default="scope">
-                <slot :name="item.slotName" :prop="item.prop" hName="why" v-bind="scope"></slot>
+                <slot :name="item.slotName" :prop="item.prop" h-name="why" v-bind="scope"></slot>
               </template>
             </el-table-column>
           </template>
