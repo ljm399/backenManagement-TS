@@ -12,7 +12,7 @@
     "preview": "vite preview",
     "build-only": "vite build",
     "type-check": "vue-tsc --build",
-    "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix .gitignore",
+    "lint": "eslint . --fix",
     "format": "prettier --write src/",
     "commit": "cz",
     "prepare": "husky install"
