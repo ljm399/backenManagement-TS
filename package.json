@@ -17,6 +17,9 @@
     "commit": "cz",
     "prepare": "husky install"
   },
+  "lint-staged": {
+    "*.{js,vue,ts,tsx}": ["eslint --fix", "prettier --write"]
+  },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.2",
     "axios": "^1.13.2",
@@ -45,6 +48,7 @@
     "eslint-plugin-vue": "^9.31.0",
     "husky": "^8.0.0",
     "less": "^4.4.2",
+    "lint-staged": "^16.2.7",
     "npm-run-all2": "^8.0.4",
     "prettier": "3.6.2",
     "typescript": "~5.9.0",
